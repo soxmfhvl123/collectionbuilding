@@ -412,7 +412,7 @@ const WEEKS = [
     { type: "mosaic", title: "화면 밖으로",   // kindaofficial.xyz 작업 썸네일 61 + AI 영상 22 (종합시험/vid)
       rows: [
         { k: "배경", v: "그래픽 디자인을 전공했고, 오랫동안 화면 속에서 일해 왔습니다." },
-        { k: "AI",   v: "AI를 가까이 접하며, 인간의 한계와 무기력함, 불완전함을 깊이 생각하게 됐습니다." },
+        { k: "AI",   v: "AI를 가까이 접하며, 인간의 무기력함과 불완전함을 깊이 생각하게 됐습니다." },
         { k: "전환", v: "모든 것이 디지털 안에서 빠르고 정확하게 만들어지는 시대에, 손으로 만지고 몸으로 경험할 수 있는 것을 만들고 싶어졌습니다. 그렇게 처음 손에 잡은 것이 가구입니다." },
       ],
       h: 83,   // 한 줄 높이(px) — 전부 한 화면에 들어가게
@@ -448,6 +448,8 @@ const WEEKS = [
         1.0, 1.782, 1.0, 0.793, 0.783, 0.715, 1.778, 0.793, 0.794, 1.564,
         0.667, 0.793, 1.839, 1.782, 0.793, 0.971, 0.692, 1.782, 0.793, 1.782,
         0.753, 0.753 ] },
+    { type: "source", title: "이슬아", sub: "작가 · 2026 평창 바랑재 포럼", id: "Ko0r_r2OsmA", start: 279, end: 357,
+      ko: "AI에게 맡기지 않고 직접 씁니다. 잘하고 싶어서 가슴이 터질 것 같은 그 통증은 인간만의 것입니다." },
     { type: "text", title: "핵심어: Space", sub: "내가 머무는 방이면서, 우리가 살아가는 우주", kWidth: 300, rows: [
         { k: "방",   v: "내가 머무는 공간" },
         { k: "우주", v: "우리가 살아가는 공간" },
@@ -456,7 +458,7 @@ const WEEKS = [
     { type: "text", title: "박스 안의 빛", kWidth: 300, rows: [
         { k: "따뜻한 환영", v: "높이 약 180cm, 문만 한 아크릴 옷걸이. 현관에서 옷을 걸면 불이 켜집니다. 외투를 벗는 순간은 사회적인 나를 벗고 내면으로 들어가는 순간이고, 옷걸이는 어두운 빈방에서 나를 맞이하는 문, 포털이 됩니다." },
         { k: "옐로우 박스", v: "사람이 앉으면 불이 켜지는 스툴. 앉은 시간만큼 숫자가 올라가고, 일어나면 거꾸로 줄어듭니다. 머물다 지나간 흔적을 빛과 시간으로 남깁니다." },
-        { k: "한계",       v: "빛은 사람에게 반응하지만, 가구의 경계 안에 갇혀 있었습니다." },
+        { k: "갇힌 빛",    v: "빛은 사람에게 반응하지만, 가구의 경계 안에 갇혀 있었습니다." },
       ] },
     { type: "media", src: "images/1028/warmwelcome.jpg", label: "Warm Welcome, 2026", caption: "따뜻한 환영" },
     { type: "media", src: "videos/1021/yellowbox.mp4", label: "Yellow Box, 2026", caption: "옐로우 박스" },
@@ -467,12 +469,16 @@ const WEEKS = [
       ] },
     { type: "gallery", title: "", dir: "images/1028", cols: 2, files: ["lm2-hero.webp", "lm2-bottom.webp"] },
     { type: "videos", title: "", srcs: ["videos/1111/cast-light.mp4"], maxWidth: 1500, center: true },
+    { type: "source", title: "닉 케이브", sub: "편지 · 스티븐 프라이 낭독, Letters Live", id: "iGJcF4bLKd4", start: 208, end: 271,
+      ko: "우리는 작고 무력하다고 느끼면서도, 그 속에서 아름다운 것을 만듭니다. 그 분투가 삶의 의미입니다." },
     { type: "text", title: "우주와 불완전한 인간", kWidth: 300, rows: [
         { k: "어둠",   v: "우주라는 거대한 어둠 속에서 인간은 작고, 불완전하고, 때로 외롭습니다." },
         { k: "아름다움", v: "그 불완전함과 불확실함 속에 오히려 인간다운 아름다움이 있다고 믿습니다." },
         { k: "AI와 인간", v: "정해진 답을 정확하게 내놓는 AI와 달리, 인간은 흔들리고 번지고 흘러갑니다." },
         { k: "사랑",   v: "불완전한 존재들이 서로에게 닿을 때 사랑이라고 생각합니다." },
       ] },
+    { type: "source", title: "이슬아", sub: "작가 · 2026 평창 바랑재 포럼", id: "Ko0r_r2OsmA", start: 882, end: 920,
+      ko: "약하기 때문에, 해냈을 때 기쁘고 감동하고 떨립니다. 약한 몸은 사랑이 깃드는 몸입니다." },
     { type: "statement", label: "나에게 조명이란",
       en: "Light is how imperfect people spread toward each other in the dark.",
       ko: "조명은 공간을 만드는 일이며, 불완전한 사람이 어둠 속에서 서로에게 번져가는 방식입니다. 박스 안에 머물던 빛이 밖으로 퍼져나가듯, 작업도 가구에서 공간으로, 사람과 사람 사이로 확장되어 가고자 합니다.",
@@ -561,7 +567,7 @@ const metaTable = rows => `<table class="rows">${rows.map(([k, v]) =>
 const ytSrc = v => location.protocol === "file:"
   ? `<a href="https://www.youtube.com/watch?v=${esc(v.id)}&t=${v.start || 0}s" target="_blank"
        style="display:block;width:100%;height:100%;background:url('https://img.youtube.com/vi/${esc(v.id)}/hqdefault.jpg') center/cover"></a>`
-  : `<iframe data-src="https://www.youtube.com/embed/${esc(v.id)}?rel=0&modestbranding=1&playsinline=1&start=${v.start || 0}"
+  : `<iframe data-src="https://www.youtube.com/embed/${esc(v.id)}?rel=0&modestbranding=1&playsinline=1&start=${v.start || 0}${v.end ? `&end=${v.end}` : ""}"
        referrerpolicy="strict-origin-when-cross-origin"
        style="width:100%;height:100%;border:0;display:block" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
 
