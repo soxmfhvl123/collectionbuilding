@@ -406,13 +406,34 @@ const WEEKS = [
       en: "Space, Light, and the Imperfect Human",
       ko: "공간, 빛, 불완전한 인간",
       by: "— Working Note, 2026" },
-    { type: "text", title: "화면 밖으로", kWidth: 300, rows: [
+    { type: "mosaic", title: "화면 밖으로", cols: 12,   // kindaofficial.xyz 작업 썸네일 61 + AI 영상 22 (종합시험/vid)
+      rows: [
         { k: "배경", v: "그래픽 디자인을 전공했고, 오랫동안 화면 속에서 일해 왔습니다." },
         { k: "AI",   v: "AI를 가까이 접하며, 인간의 한계와 무기력함, 불완전함을 깊이 생각하게 됐습니다." },
         { k: "전환", v: "모든 것이 디지털 안에서 빠르고 정확하게 만들어지는 시대에, 손으로 만지고 몸으로 경험할 수 있는 것을 만들고 싶어졌습니다. 그렇게 처음 손에 잡은 것이 가구입니다." },
-      ] },
-    { type: "gallery", title: "화면 속에서: AI로 만든 장면들", dir: "videos/1202/ai", cols: 8,   // 종합시험/vid (Midjourney 영상)
-      files: ["ai-01.mp4", "ai-02.mp4", "ai-03.mp4", "ai-04.mp4", "ai-05.mp4", "ai-06.mp4", "ai-07.mp4", "ai-08.mp4", "ai-09.mp4", "ai-10.mp4", "ai-11.mp4", "ai-12.mp4", "ai-13.mp4", "ai-14.mp4", "ai-15.mp4", "ai-16.mp4", "ai-17.mp4", "ai-18.mp4", "ai-19.mp4", "ai-20.mp4", "ai-21.mp4", "ai-22.mp4"] },
+      ],
+      files: [
+        "images/1202/works/w-01.webp", "images/1202/works/w-02.webp", "images/1202/works/w-03.webp", "videos/1202/ai/ai-01.mp4",
+        "images/1202/works/w-04.webp", "images/1202/works/w-05.webp", "images/1202/works/w-06.webp", "videos/1202/ai/ai-02.mp4",
+        "images/1202/works/w-07.webp", "images/1202/works/w-08.webp", "images/1202/works/w-09.webp", "videos/1202/ai/ai-03.mp4",
+        "images/1202/works/w-10.webp", "images/1202/works/w-11.webp", "images/1202/works/w-12.webp", "videos/1202/ai/ai-04.mp4",
+        "images/1202/works/w-13.webp", "images/1202/works/w-14.webp", "images/1202/works/w-15.webp", "videos/1202/ai/ai-05.mp4",
+        "images/1202/works/w-16.webp", "images/1202/works/w-17.webp", "images/1202/works/w-18.webp", "videos/1202/ai/ai-06.mp4",
+        "images/1202/works/w-19.webp", "images/1202/works/w-20.webp", "images/1202/works/w-21.webp", "videos/1202/ai/ai-07.mp4",
+        "images/1202/works/w-22.webp", "images/1202/works/w-23.webp", "images/1202/works/w-24.webp", "videos/1202/ai/ai-08.mp4",
+        "images/1202/works/w-25.webp", "images/1202/works/w-26.webp", "images/1202/works/w-27.webp", "videos/1202/ai/ai-09.mp4",
+        "images/1202/works/w-28.webp", "images/1202/works/w-29.webp", "images/1202/works/w-30.webp", "videos/1202/ai/ai-10.mp4",
+        "images/1202/works/w-31.webp", "images/1202/works/w-32.webp", "images/1202/works/w-33.webp", "videos/1202/ai/ai-11.mp4",
+        "images/1202/works/w-34.webp", "images/1202/works/w-35.webp", "images/1202/works/w-36.webp", "videos/1202/ai/ai-12.mp4",
+        "images/1202/works/w-37.webp", "images/1202/works/w-38.webp", "images/1202/works/w-39.webp", "videos/1202/ai/ai-13.mp4",
+        "images/1202/works/w-40.webp", "images/1202/works/w-41.webp", "images/1202/works/w-42.webp", "videos/1202/ai/ai-14.mp4",
+        "images/1202/works/w-43.webp", "images/1202/works/w-44.webp", "images/1202/works/w-45.webp", "videos/1202/ai/ai-15.mp4",
+        "images/1202/works/w-46.webp", "images/1202/works/w-47.webp", "images/1202/works/w-48.webp", "videos/1202/ai/ai-16.mp4",
+        "images/1202/works/w-49.webp", "images/1202/works/w-50.webp", "images/1202/works/w-51.webp", "videos/1202/ai/ai-17.mp4",
+        "images/1202/works/w-52.webp", "images/1202/works/w-53.webp", "images/1202/works/w-54.webp", "videos/1202/ai/ai-18.mp4",
+        "images/1202/works/w-55.webp", "images/1202/works/w-56.webp", "images/1202/works/w-57.webp", "videos/1202/ai/ai-19.mp4",
+        "images/1202/works/w-58.webp", "images/1202/works/w-59.webp", "images/1202/works/w-60.webp", "videos/1202/ai/ai-20.mp4",
+        "images/1202/works/w-61.webp", "videos/1202/ai/ai-21.mp4", "videos/1202/ai/ai-22.mp4" ] },
     { type: "text", title: "핵심어: Space", sub: "내가 머무는 방이면서, 우리가 살아가는 우주", kWidth: 300, rows: [
         { k: "방",   v: "내가 머무는 공간" },
         { k: "우주", v: "우리가 살아가는 공간" },
@@ -664,6 +685,17 @@ const RENDER = {
       return box(v.hero, L, T, W, heroH) + v.imgs.map((f, i) => box(f, L + i * (cw + G), T + heroH + G, cw, ch, v.imgFit)).join("");
     })()}`,
 
+  mosaic: v => `
+    <div class="h2 type" data-text="${esc(v.title)}"></div>
+    <div class="abs" style="left:var(--pad);width:640px;top:240px">
+      <table class="rows" style="table-layout:fixed">${v.rows.map(r =>
+        `<tr><td class="k" style="width:110px;color:var(--fg);font-size:28px;line-height:1.35">${esc(r.k)}</td><td style="font-size:28px;line-height:1.35">${esc(r.v)}</td></tr>`).join("")}</table>
+    </div>
+    <div class="abs" style="left:740px;right:120px;top:150px;display:grid;gap:6px;grid-template-columns:repeat(${v.cols || 12},1fr)">
+      ${v.files.map(f => (st => isVid(f) ? vid(f, `muted loop playsinline preload="auto"`, st)
+        : `<img src="${esc(f)}" alt="" style="${st}">`)("width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#111")).join("")}
+    </div>`,
+
   gallery: v => `
     ${v.title ? `<div class="h2 type" data-text="${esc(v.title)}"></div>` : ""}
     <div class="abs" style="left:var(--pad);right:120px;top:150px;bottom:var(--pad);display:grid;gap:12px;
@@ -817,6 +849,13 @@ const RENDER_M = {
         ${v.imgs.map(f => mImg(`${v.dir}/${f}`, v.imgFit === "contain" ? "4/3" : "1", v.imgFit === "contain" ? "90% auto" : "cover")).join("")}
       </div>
     </div>`,
+
+  mosaic: v => `
+    <div class="h2 type" data-text="${esc(v.title)}"></div>
+    <div class="mt">${v.rows.map(r => `<div class="kv"><div class="k">${esc(r.k)}</div><div class="v">${esc(r.v)}</div></div>`).join("")}</div>
+    <div class="mt" style="display:grid;gap:4px;grid-template-columns:repeat(6,1fr)">${v.files.map(f => (st => isVid(f)
+      ? vid(f, `muted loop playsinline preload="metadata"`, st)
+      : `<img src="${esc(f)}" alt="" loading="lazy" style="${st}">`)("width:100%;aspect-ratio:4/5;object-fit:cover;display:block")).join("")}</div>`,
 
   gallery: v => `
     ${v.title ? `<div class="h2 type" data-text="${esc(v.title)}"></div>` : ""}
