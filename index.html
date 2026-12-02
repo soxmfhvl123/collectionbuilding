@@ -477,7 +477,7 @@ const WEEKS = [
         { k: "사랑",   v: "불완전한 존재들이 서로에게 닿을 때 사랑이라고 생각합니다." },
       ] },
     { type: "video", id: "Ko0r_r2OsmA", start: 882, end: 920 },   // 이슬아
-    { type: "statement", label: "나에게 조명이란",
+    { type: "statement", label: "나에게 조명이란", src: "videos/1202/final-light.mp4",
       en: "Light is how imperfect people spread toward each other in the dark.",
       ko: "조명은 공간을 만드는 일이며, 불완전한 사람이 어둠 속에서 서로에게 번져가는 방식입니다. 박스 안에 머물던 빛이 밖으로 퍼져나가듯, 작업도 가구에서 공간으로, 사람과 사람 사이로 확장되어 가고자 합니다.",
       by: "" },
@@ -595,8 +595,9 @@ const RENDER = {
 
   statement: v => `
     <div class="small dim">${esc(v.label)}</div>
-    <div class="h1 type" data-text="${esc(v.en)}" style="max-width:1650px;margin-top:40px"></div>
-    <div class="h2" style="max-width:1650px;margin-top:56px;color:var(--dim)">${esc(v.ko)}</div>
+    <div class="h1 type" data-text="${esc(v.en)}" style="max-width:${v.src ? 860 : 1650}px;margin-top:40px"></div>
+    <div class="h2" style="max-width:${v.src ? 860 : 1650}px;margin-top:56px;color:var(--dim)">${esc(v.ko)}</div>
+    ${v.src ? vid(v.src, `muted loop playsinline preload="auto"`, "position:absolute;right:120px;top:50%;transform:translateY(-50%);width:880px;aspect-ratio:16/9;object-fit:cover;background:#000") : ""}
     <div class="bottom-text small dim">${esc(v.by)}</div>`,
 
   text: v => `
@@ -809,6 +810,7 @@ const RENDER_M = {
     <div class="small dim">${esc(v.label)}</div>
     <div class="h1 type mt" data-text="${esc(v.en)}"></div>
     <div class="h2 mt" style="color:var(--dim)">${esc(v.ko)}</div>
+    ${v.src ? `<div class="mt">${vid(v.src, `class="media" muted loop playsinline preload="metadata"`, "aspect-ratio:16/9")}</div>` : ""}
     <div class="small dim" style="margin-top:32px">${esc(v.by)}</div>`,
 
   text: v => `
