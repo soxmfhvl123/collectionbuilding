@@ -405,6 +405,8 @@ const WEEKS = [
   ] },
   { date: "11.25.26" },
   { date: "12.02.26", title: "Space, Light, and the Imperfect Human", slides: [
+    { type: "wall", h: 118, files: ["images/1202/bridge/b-01.webp", "images/1202/bridge/b-02.webp", "images/1202/bridge/b-03.webp", "videos/1202/bridge/b-04.mp4", "images/1202/bridge/b-05.webp", "videos/1202/bridge/b-06.mp4", "videos/1202/bridge/b-07.mp4", "images/1202/bridge/b-08.webp", "images/1202/bridge/b-09.webp", "videos/1202/bridge/b-10.mp4", "images/1202/bridge/b-11.webp", "videos/1202/bridge/b-12.mp4", "videos/1202/bridge/b-13.mp4", "videos/1202/bridge/b-14.mp4", "images/1202/bridge/b-15.webp", "images/1202/bridge/b-16.webp", "videos/1202/bridge/b-17.mp4", "videos/1202/bridge/b-18.mp4", "images/1202/bridge/b-19.webp", "videos/1202/bridge/b-20.mp4", "images/1202/bridge/b-21.webp", "videos/1202/bridge/b-22.mp4", "videos/1202/bridge/b-23.mp4", "images/1202/bridge/b-24.webp", "videos/1202/bridge/b-25.mp4", "videos/1202/bridge/b-26.mp4", "videos/1202/bridge/b-27.mp4", "images/1202/bridge/b-28.webp", "videos/1202/bridge/b-29.mp4", "videos/1202/bridge/b-30.mp4", "videos/1202/bridge/b-31.mp4", "images/1202/bridge/b-32.webp", "images/1202/bridge/b-33.webp"],
+      ratios: [3.138, 3.138, 3.853, 3.138, 3.138, 3.138, 3.138, 3.138, 3.853, 3.138, 3.138, 3.138, 3.138, 3.138, 3.138, 4.566, 3.138, 3.138, 3.138, 2.425, 3.138, 2.425, 3.138, 3.853, 3.138, 3.138, 3.138, 3.138, 3.138, 3.138, 3.138, 3.138, 3.138] },
     { type: "statement", label: "작업 노트",
       en: "Space, Light, and the Imperfect Human",
       ko: "공간, 빛, 불완전한 인간",
@@ -717,6 +719,12 @@ const RENDER = {
       return box(v.hero, L, T, W, heroH) + v.imgs.map((f, i) => box(f, L + i * (cw + G), T + heroH + G, cw, ch, v.imgFit)).join("");
     })()}`,
 
+  wall: v => `
+    <div class="abs" style="left:var(--pad);right:var(--pad);top:0;bottom:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-content:center">
+      ${v.files.map((f, i) => (st => isVid(f) ? vid(f, `muted loop autoplay playsinline preload="auto"`, st)
+        : `<img src="${esc(f)}" alt="" style="${st}">`)(`height:${v.h || 118}px;aspect-ratio:${v.ratios?.[i] || 3}`)).join("")}
+    </div>`,
+
   mosaic: v => `
     <div class="h2 type" data-text="${esc(v.title)}"></div>
     <div class="abs" style="left:var(--pad);width:640px;top:240px">
@@ -882,6 +890,11 @@ const RENDER_M = {
         ${v.imgs.map(f => mImg(`${v.dir}/${f}`, v.imgFit === "contain" ? "4/3" : "1", v.imgFit === "contain" ? "90% auto" : "cover")).join("")}
       </div>
     </div>`,
+
+  wall: v => `
+    <div class="mt" style="display:flex;flex-wrap:wrap;gap:4px">${v.files.map((f, i) => (st => isVid(f)
+      ? vid(f, `muted loop autoplay playsinline preload="metadata"`, st)
+      : `<img src="${esc(f)}" alt="" loading="lazy" style="${st}">`)(`width:calc(50% - 2px);aspect-ratio:${v.ratios?.[i] || 3}`)).join("")}</div>`,
 
   mosaic: v => `
     <div class="h2 type" data-text="${esc(v.title)}"></div>
