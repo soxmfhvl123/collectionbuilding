@@ -448,8 +448,7 @@ const WEEKS = [
         1.0, 1.782, 1.0, 0.793, 0.783, 0.715, 1.778, 0.793, 0.794, 1.564,
         0.667, 0.793, 1.839, 1.782, 0.793, 0.971, 0.692, 1.782, 0.793, 1.782,
         0.753, 0.753 ] },
-    { type: "source", title: "이슬아", sub: "작가 · 2026 평창 바랑재 포럼", id: "Ko0r_r2OsmA", start: 279, end: 357,
-      ko: "AI에게 맡기지 않고 직접 씁니다. 잘하고 싶어서 가슴이 터질 것 같은 그 통증은 인간만의 것입니다." },
+    { type: "video", id: "Ko0r_r2OsmA", start: 279, end: 357 },   // 이슬아
     { type: "text", title: "핵심어: Space", sub: "내가 머무는 방이면서, 우리가 살아가는 우주", kWidth: 300, rows: [
         { k: "방",   v: "내가 머무는 공간" },
         { k: "우주", v: "우리가 살아가는 공간" },
@@ -469,16 +468,14 @@ const WEEKS = [
       ] },
     { type: "gallery", title: "", dir: "images/1028", cols: 2, files: ["lm2-hero.webp", "lm2-bottom.webp"] },
     { type: "videos", title: "", srcs: ["videos/1111/cast-light.mp4"], maxWidth: 1500, center: true },
-    { type: "source", title: "닉 케이브", sub: "편지 · 스티븐 프라이 낭독, Letters Live", id: "iGJcF4bLKd4", start: 208, end: 271,
-      ko: "우리는 작고 무력하다고 느끼면서도, 그 속에서 아름다운 것을 만듭니다. 그 분투가 삶의 의미입니다." },
+    { type: "video", id: "iGJcF4bLKd4", start: 208, end: 271 },   // 닉 케이브
     { type: "text", title: "우주와 불완전한 인간", kWidth: 300, rows: [
         { k: "어둠",   v: "우주라는 거대한 어둠 속에서 인간은 작고, 불완전하고, 때로 외롭습니다." },
         { k: "아름다움", v: "그 불완전함과 불확실함 속에 오히려 인간다운 아름다움이 있다고 믿습니다." },
         { k: "AI와 인간", v: "정해진 답을 정확하게 내놓는 AI와 달리, 인간은 흔들리고 번지고 흘러갑니다." },
         { k: "사랑",   v: "불완전한 존재들이 서로에게 닿을 때 사랑이라고 생각합니다." },
       ] },
-    { type: "source", title: "이슬아", sub: "작가 · 2026 평창 바랑재 포럼", id: "Ko0r_r2OsmA", start: 882, end: 920,
-      ko: "약하기 때문에, 해냈을 때 기쁘고 감동하고 떨립니다. 약한 몸은 사랑이 깃드는 몸입니다." },
+    { type: "video", id: "Ko0r_r2OsmA", start: 882, end: 920 },   // 이슬아
     { type: "statement", label: "나에게 조명이란",
       en: "Light is how imperfect people spread toward each other in the dark.",
       ko: "조명은 공간을 만드는 일이며, 불완전한 사람이 어둠 속에서 서로에게 번져가는 방식입니다. 박스 안에 머물던 빛이 밖으로 퍼져나가듯, 작업도 가구에서 공간으로, 사람과 사람 사이로 확장되어 가고자 합니다.",
@@ -583,14 +580,14 @@ const RENDER = {
     </div>`,
 
   video: v => `
-    <div class="h2 type" data-text="${esc(v.title)}"></div>
-    <div class="abs" style="left:var(--pad);top:140px;width:1564px;height:880px;background:var(--ph)">
+    ${v.title ? `<div class="h2 type" data-text="${esc(v.title)}"></div>` : ""}
+    <div class="abs" style="left:var(--pad);top:${v.title ? 140 : 100}px;width:1564px;height:880px;background:var(--ph)">
       ${location.protocol === "file:"
-        ? `<a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank"
+        ? `<a href="https://www.youtube.com/watch?v=${esc(v.id)}&t=${v.start || 0}s" target="_blank"
              style="display:block;width:100%;height:100%;background:url('https://img.youtube.com/vi/${esc(v.id)}/maxresdefault.jpg') center/cover;position:relative">
              <span class="small" style="position:absolute;left:16px;bottom:14px;background:#000;color:#fff;padding:6px 10px">
                ▶ 유튜브에서 열기 — 장표 안에서 재생하려면 start.command로 여세요</span></a>`
-        : `<iframe data-src="https://www.youtube.com/embed/${esc(v.id)}?rel=0&modestbranding=1&playsinline=1"
+        : `<iframe data-src="https://www.youtube.com/embed/${esc(v.id)}?rel=0&modestbranding=1&playsinline=1${v.start ? `&start=${v.start}` : ""}${v.end ? `&end=${v.end}` : ""}"
              referrerpolicy="strict-origin-when-cross-origin"
              style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}
     </div>`,
@@ -800,10 +797,10 @@ const RENDER_M = {
     ${v.by ? `<div class="small dim mt">${esc(v.by)}</div>` : ""}`,
 
   video: v => `
-    <div class="h2 type" data-text="${esc(v.title)}"></div>
+    ${v.title ? `<div class="h2 type" data-text="${esc(v.title)}"></div>` : ""}
     <div class="mt">${location.protocol === "file:"
-      ? `<a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank">${mImg(`https://img.youtube.com/vi/${v.id}/maxresdefault.jpg`, "16/9")}</a>`
-      : `<iframe class="media" data-src="https://www.youtube.com/embed/${esc(v.id)}?rel=0&modestbranding=1&playsinline=1"
+      ? `<a href="https://www.youtube.com/watch?v=${esc(v.id)}&t=${v.start || 0}s" target="_blank">${mImg(`https://img.youtube.com/vi/${v.id}/maxresdefault.jpg`, "16/9")}</a>`
+      : `<iframe class="media" data-src="https://www.youtube.com/embed/${esc(v.id)}?rel=0&modestbranding=1&playsinline=1${v.start ? `&start=${v.start}` : ""}${v.end ? `&end=${v.end}` : ""}"
            referrerpolicy="strict-origin-when-cross-origin" style="aspect-ratio:16/9;border:0"
            allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`}</div>`,
 
