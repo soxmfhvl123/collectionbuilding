@@ -405,8 +405,7 @@ const WEEKS = [
   ] },
   { date: "11.25.26" },
   { date: "12.02.26", title: "Space, Light, and the Imperfect Human", slides: [
-    { type: "wall", h: 118, files: ["images/1202/bridge/b-01.webp", "images/1202/bridge/b-02.webp", "images/1202/bridge/b-03.webp", "videos/1202/bridge/b-04.mp4", "images/1202/bridge/b-05.webp", "videos/1202/bridge/b-06.mp4", "videos/1202/bridge/b-07.mp4", "images/1202/bridge/b-08.webp", "images/1202/bridge/b-09.webp", "videos/1202/bridge/b-10.mp4", "images/1202/bridge/b-11.webp", "videos/1202/bridge/b-12.mp4", "videos/1202/bridge/b-13.mp4", "videos/1202/bridge/b-14.mp4", "images/1202/bridge/b-15.webp", "images/1202/bridge/b-16.webp", "videos/1202/bridge/b-17.mp4", "videos/1202/bridge/b-18.mp4", "images/1202/bridge/b-19.webp", "videos/1202/bridge/b-20.mp4", "images/1202/bridge/b-21.webp", "videos/1202/bridge/b-22.mp4", "videos/1202/bridge/b-23.mp4", "images/1202/bridge/b-24.webp", "videos/1202/bridge/b-25.mp4", "videos/1202/bridge/b-26.mp4", "videos/1202/bridge/b-27.mp4", "images/1202/bridge/b-28.webp", "videos/1202/bridge/b-29.mp4", "videos/1202/bridge/b-30.mp4", "videos/1202/bridge/b-31.mp4", "images/1202/bridge/b-32.webp", "images/1202/bridge/b-33.webp"],
-      ratios: [3.138, 3.138, 3.853, 3.138, 3.138, 3.138, 3.138, 3.138, 3.853, 3.138, 3.138, 3.138, 3.138, 3.138, 3.138, 4.566, 3.138, 3.138, 3.138, 2.425, 3.138, 2.425, 3.138, 3.853, 3.138, 3.138, 3.138, 3.138, 3.138, 3.138, 3.138, 3.138, 3.138] },
+    { type: "image", src: "videos/1202/bridges.mp4" },   // 한강 33개 다리 타이포 (Hangang_33_Bridges)
     { type: "statement", label: "작업 노트",
       en: "Space, Light, and the Imperfect Human",
       ko: "공간, 빛, 불완전한 인간",
@@ -749,6 +748,7 @@ const RENDER = {
 
   image: v => v.width   // width 주면 화면 가운데에 그 너비로 작게
     ? `<img src="${esc(v.src)}" alt="" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:${v.width}px;max-height:${1080 - 160}px;object-fit:contain">`
+    : isVid(v.src) ? vid(v.src, `muted loop autoplay playsinline preload="auto"`, "position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000")
     : `<img src="${esc(v.src)}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000">`,
 
   media: v => `
@@ -910,7 +910,8 @@ const RENDER_M = {
       : `<img src="${esc(v.dir)}/${esc(f)}" alt="" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:contain;background:#000;display:block">`).join("")}</div>
     ${(v.caps || []).filter(Boolean).map(c => `<p class="small dim mt">${esc(c)}</p>`).join("")}`,
 
-  image: v => `<img class="media" src="${esc(v.src)}" alt="" loading="lazy" style="height:auto;object-fit:contain;background:#000">`,
+  image: v => isVid(v.src) ? vid(v.src, `class="media" muted loop autoplay playsinline preload="metadata"`, "height:auto;object-fit:contain;background:#000")
+    : `<img class="media" src="${esc(v.src)}" alt="" loading="lazy" style="height:auto;object-fit:contain;background:#000">`,
 
   media: v => `
     ${isVid(v.src)
